@@ -1,0 +1,60 @@
+{
+  "name": "claude-tmux",
+  "displayName": "Claude Tmux",
+  "description": "Open Claude Code in a persistent named tmux session",
+  "version": "0.0.1",
+  "publisher": "ricardoaraujo",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-tmux.openSession",
+        "title": "Claude: Open Tmux Session"
+      },
+      {
+        "command": "claude-tmux.newSession",
+        "title": "Claude: New Tmux Session",
+        "icon": "$(add)"
+      },
+      {
+        "command": "claude-tmux.killSession",
+        "title": "Claude: Kill Tmux Session"
+      },
+      {
+        "command": "claude-tmux.killCurrentSession",
+        "title": "Kill This Claude Session",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "claude-tmux.newSession",
+          "when": "claude-tmux.isClaudeTerminal",
+          "group": "navigation@1"
+        },
+        {
+          "command": "claude-tmux.killCurrentSession",
+          "when": "claude-tmux.isClaudeTerminal",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.3.0"
+  }
+}
